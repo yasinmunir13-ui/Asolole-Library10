@@ -1,0 +1,73 @@
+import { useEffect } from "react";
+import { HashRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { AppProvider } from "@/lib/store";
+import { SiteLayout } from "@/components/SiteLayout";
+import Home from "@/pages/Home";
+import About from "@/pages/About";
+import Catalog from "@/pages/Catalog";
+import BookDetail from "@/pages/BookDetail";
+import Services from "@/pages/Services";
+import Activities from "@/pages/Activities";
+import Contact from "@/pages/Contact";
+import { NewsDetailPage, NewsListPage } from "@/pages/News";
+import NotFound from "@/pages/NotFound";
+import AdminLogin from "@/pages/admin/AdminLogin";
+import AdminLayout from "@/pages/admin/AdminLayout";
+import AdminDashboard from "@/pages/admin/AdminDashboard";
+import AdminBooks from "@/pages/admin/AdminBooks";
+import AdminCategories from "@/pages/admin/AdminCategories";
+import AdminMembers from "@/pages/admin/AdminMembers";
+import AdminLoans from "@/pages/admin/AdminLoans";
+import AdminNews from "@/pages/admin/AdminNews";
+import AdminActivities from "@/pages/admin/AdminActivities";
+import AdminMessages from "@/pages/admin/AdminMessages";
+import AdminSettings from "@/pages/admin/AdminSettings";
+
+/** Mengembalikan posisi gulir ke atas setiap kali halaman berubah. */
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+  }, [pathname]);
+  return null;
+}
+
+export default function App() {
+  return (
+    <AppProvider>
+      <HashRouter>
+        <ScrollToTop />
+        <Routes>
+          {/* Situs publik */}
+          <Route element={<SiteLayout />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/tentang" element={<About />} />
+            <Route path="/katalog" element={<Catalog />} />
+            <Route path="/katalog/:slug" element={<BookDetail />} />
+            <Route path="/layanan" element={<Services />} />
+            <Route path="/kegiatan" element={<Activities />} />
+            <Route path="/berita" element={<NewsListPage />} />
+            <Route path="/berita/:slug" element={<NewsDetailPage />} />
+            <Route path="/kontak" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+
+          {/* Area administrator — terpisah dari kerangka situs publik */}
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<AdminDashboard />} />
+            <Route path="buku" element={<AdminBooks />} />
+            <Route path="kategori" element={<AdminCategories />} />
+            <Route path="anggota" element={<AdminMembers />} />
+            <Route path="peminjaman" element={<AdminLoans />} />
+            <Route path="berita" element={<AdminNews />} />
+            <Route path="kegiatan" element={<AdminActivities />} />
+            <Route path="pesan" element={<AdminMessages />} />
+            <Route path="pengaturan" element={<AdminSettings />} />
+            <Route path="*" element={<Navigate to="/admin" replace />} />
+          </Route>
+        </Routes>
+      </HashRouter>
+    </AppProvider>
+  );
+}
